@@ -1,0 +1,20 @@
+[project]
+name = "sales-copilot-crm"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.6", "uvicorn==0.34.0", "pydantic==2.14.4", "pydantic-settings==2.7.1",
+    "SQLAlchemy==2.0.37", "alembic==1.14.1", "PyMySQL==1.1.1", "argon2-cffi==23.1.0",
+    "email-validator==2.2.0", "cryptography==44.0.0", "langgraph==1.2.24",
+    "langchain-openai==1.8.5", "pypdf==6.21.4", "pymongo==4.20.1", "numpy==2.5.5",
+    "mcp==1.30.0", "PyJWT==2.15.1", "sse-starlette==2.4.1",
+    "python-multipart==0.0.34", "httpx2==2.16.2", "httpx==0.28.1",
+]
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["mysql: requires isolated MySQL 8.0.37 database", "mongo: requires an isolated MongoDB instance"]

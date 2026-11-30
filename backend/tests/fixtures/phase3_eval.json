@@ -1,0 +1,6 @@
+[
+  {"id":"product-deployment","query":"Atlas 产品能否本地部署？","intent":"knowledge_qa","expected_text":"Atlas 支持本地部署。","relevant_documents":["atlas.txt"]},
+  {"id":"unknown-price","query":"Atlas 的正式价格是多少？","intent":"knowledge_qa","abstain":true},
+  {"id":"customer-need","query":"分析华星科技客户需求","intent":"customer_analysis","expected_text":"客户确认需要本地部署。","expected_source":"crm"},
+  {"id":"combined-fit","query":"华星科技与产品怎么匹配？","intent":"combined_query","expected_text":"Atlas 支持本地部署。","match":true,"retrieval_query":"华星科技与产品怎么匹配？\n最近的沟通：客户确认需要本地部署。","relevant_documents":["atlas.txt"]}
+]

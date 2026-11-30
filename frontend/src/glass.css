@@ -1,0 +1,240 @@
+:root {
+  --glass-canvas: #f5f7fb;
+  --glass-canvas-gradient: radial-gradient(ellipse at 12% 0%, #e8effc, transparent 55%),
+    radial-gradient(ellipse at 95% 8%, #eeebf9, transparent 48%), var(--glass-canvas);
+  --glass-shell-tint: rgb(247 250 255 / 74%);
+  --glass-panel-tint: rgb(255 255 255 / 86%);
+  --glass-overlay-tint: rgb(255 255 255 / 95%);
+  --glass-shell-blur: 12px;
+  --glass-overlay-blur: 16px;
+  --glass-edge: #dfe6f1;
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 94%);
+  --glass-shadow-panel: 0 3px 12px rgb(42 61 96 / 6%);
+  --glass-shadow-overlay: 0 12px 32px rgb(42 61 96 / 15%);
+  --glass-radius-panel: 14px;
+  --glass-radius-overlay: 18px;
+  --glass-space: 4px;
+  --glass-duration-fast: 160ms;
+  --glass-duration-standard: 220ms;
+  --glass-ease-out: cubic-bezier(.2, .75, .25, 1);
+}
+
+/* Apply one material per surface. Dense panels use the tint without a blur pass. */
+:where(.glass-shell, .glass-panel, .glass-overlay) {
+  border: 1px solid var(--glass-edge);
+}
+
+:where(.glass-shell) {
+  background: #f7faff;
+  box-shadow: var(--glass-highlight);
+}
+
+:where(.glass-panel) {
+  background: linear-gradient(145deg, #fff, #f7faff);
+  border-radius: var(--glass-radius-panel);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-panel);
+}
+
+:where(.glass-overlay) {
+  background: #fff;
+  border-radius: var(--glass-radius-overlay);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-overlay);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :where(.glass-shell) {
+    background: var(--glass-shell-tint);
+    -webkit-backdrop-filter: blur(var(--glass-shell-blur));
+    backdrop-filter: blur(var(--glass-shell-blur));
+  }
+
+  :where(.glass-panel) {
+    background: linear-gradient(145deg, var(--glass-panel-tint), rgb(247 250 255 / 92%));
+  }
+
+  :where(.glass-overlay) {
+    background: var(--glass-overlay-tint);
+    -webkit-backdrop-filter: blur(var(--glass-overlay-blur));
+    backdrop-filter: blur(var(--glass-overlay-blur));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --glass-duration-fast: 0ms;
+    --glass-duration-standard: 0ms;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :where(.glass-shell, .glass-panel, .glass-overlay) {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(.glass-shell, .glass-panel, .glass-overlay) {
+    background: Canvas;
+    border-color: CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.glass-app.ant-layout {
+  background: var(--glass-canvas-gradient);
+}
+.glass-app > .workspace.ant-layout { background: transparent; }
+.glass-app > .ant-layout-sider,
+.glass-app > .workspace > .ant-layout-header {
+  background: var(--glass-shell-tint);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-highlight);
+}
+.glass-app .ant-layout-sider-trigger { background: #f7faff; }
+.glass-navigation { position: relative; isolation: isolate; }
+.glass-navigation .ant-menu { position: relative; background: transparent; }
+.glass-app .glass-navigation .ant-menu-item-selected { background: transparent; }
+.glass-nav-capsule {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  transition: transform var(--glass-duration-standard) var(--glass-ease-out),
+    width var(--glass-duration-standard) var(--glass-ease-out), height var(--glass-duration-standard) var(--glass-ease-out);
+}
+.glass-nav-capsule > span {
+  display: block;
+  height: 100%;
+  border-radius: 11px;
+  border: 1px solid #cdd9f6;
+  background: linear-gradient(145deg, #fff, #e0e9fc);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-panel);
+}
+.has-glass-dock > .workspace > .content { padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+.glass-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  translate: -50% 0;
+  z-index: 20;
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+}
+.glass-dock > :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #24334a;
+  font-size: 18px;
+  transition: transform var(--glass-duration-fast) var(--glass-ease-out);
+}
+.glass-dock > :is([aria-current=page], [aria-expanded=true]) { background: #e2eafd; color: #254d99; }
+.glass-dock > :focus-visible { outline: 2px solid #2463eb; outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glass-dock > :hover { transform: translateY(-3px) scale(1.06); }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .glass-app.ant-layout { background: var(--glass-canvas); }
+  .glass-app > .ant-layout-sider,
+  .glass-app > .workspace > .ant-layout-header { background: Canvas; }
+}
+@media (forced-colors: active) {
+  .glass-nav-capsule > span { border-color: Highlight; background: Canvas; }
+  .glass-dock > :is([aria-current=page], [aria-expanded=true]) { outline: 1px solid Highlight; }
+}
+
+/* Ant Design renders overlays through portals, outside the application shell. */
+.ant-modal .ant-modal-content,
+.ant-drawer .ant-drawer-content,
+.ant-dropdown .ant-dropdown-menu,
+.ant-select-dropdown,
+.ant-picker-dropdown .ant-picker-panel-container,
+.ant-popover .ant-popover-inner {
+  background: linear-gradient(155deg, #fff, #f7faff);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-overlay);
+  border: 1px solid var(--glass-edge);
+}
+.glass-app .ant-segmented { background: #eaf0fa; }
+.glass-app :is(.ant-segmented-thumb, .ant-segmented-item-selected) {
+  background: linear-gradient(160deg, #fff, #f3f6ff);
+  box-shadow: var(--glass-highlight), 0 1px 4px #264a881f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glass-app .ant-segmented-thumb { animation: glass-filter-flow var(--glass-duration-standard) var(--glass-ease-out); }
+}
+@keyframes glass-filter-flow {
+  0% { scale: 1; }
+  40% { scale: 1.14 .88; border-radius: 15px; }
+  75% { scale: .98 1.03; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-app .ant-segmented-thumb { transition-duration: 0s; }
+}
+.glass-app .ant-card { background: linear-gradient(155deg, #fff, #f8faff); }
+.glass-app .ant-card-bordered { border-color: var(--glass-edge); box-shadow: var(--glass-highlight), var(--glass-shadow-panel); }
+.glass-app :is(.table-card, .customer-summary) {
+  background: #fcfdff;
+  border-color: var(--glass-edge);
+  border-radius: var(--glass-radius-panel);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-panel);
+}
+.glass-app :is(.ant-table, .ant-input, .ant-input-affix-wrapper) { background-color: #fff; }
+.glass-app .ant-progress .ant-progress-inner { background: #eaf0fa; }
+.glass-tilt {
+  position: relative;
+  isolation: isolate;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glass-tilt {
+    transform: perspective(720px) rotateX(var(--glass-tilt-x, 0deg)) rotateY(var(--glass-tilt-y, 0deg));
+    transition: transform var(--glass-duration-fast) ease-out;
+  }
+  .glass-tilt::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1px;
+    pointer-events: none;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--glass-light-x, 50%) var(--glass-light-y, 50%), #dce6fb, transparent 68%);
+    opacity: var(--glass-light, 0);
+    transition: opacity var(--glass-duration-fast) ease-out;
+  }
+  .glass-tilt::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(var(--glass-edge-angle, 0deg), #fefeff, #bccbf1 25%, transparent 65%);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: var(--glass-light, 0);
+    transition: opacity var(--glass-duration-fast) ease-out;
+  }
+}
+@media (forced-colors: active) {
+  .glass-app :is(.ant-card, .ant-segmented, .ant-segmented-item-selected, .ant-table, .ant-input, .ant-input-affix-wrapper),
+  :is(.ant-modal .ant-modal-content, .ant-drawer .ant-drawer-content, .ant-dropdown .ant-dropdown-menu,
+      .ant-select-dropdown, .ant-picker-dropdown .ant-picker-panel-container, .ant-popover .ant-popover-inner) {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .glass-app .ant-segmented-item-selected { outline: 1px solid Highlight; }
+}
+
+.glass-document-drawer .ant-drawer-content-wrapper { transition-duration: 0s; box-shadow: none; }
+.glass-document-detail { height: 100%; transform-origin: top left; }
+.glass-detail-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px; }
+.glass-detail-strip > button { flex: 0 0 auto; }
+.glass-app .sales-lane:not([data-over=true]) {
+  background: linear-gradient(155deg, #f9fbff, #edf2fa);
+  border-color: var(--glass-edge);
+}

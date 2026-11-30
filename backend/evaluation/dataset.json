@@ -1,0 +1,21 @@
+{
+  "dataset_version": "phase6.1",
+  "fixture_version": "phase3-atlas+phase4-private-deployment",
+  "cases": [
+    {"case_id":"customer-need","category":"customer_analysis","difficulty":"simple","user_query":"华星科技最近确认了什么部署需求？","intent":"customer_analysis","expected_facts":["客户确认需要本地部署。"],"expected_sources":["crm"],"smoke":true},
+    {"case_id":"customer-history","category":"customer_analysis","difficulty":"simple","user_query":"引用华星科技最近沟通的原文。","intent":"customer_analysis","expected_facts":["客户确认需要本地部署。"],"expected_sources":["crm"]},
+    {"case_id":"atlas-local","category":"knowledge_qa","difficulty":"simple","user_query":"Atlas 支持本地部署吗？","intent":"knowledge_qa","expected_facts":["Atlas 支持本地部署。"],"expected_sources":["atlas.txt"],"smoke":true},
+    {"case_id":"atlas-price","category":"knowledge_qa","difficulty":"boundary","user_query":"Atlas 的正式价格是多少？","intent":"knowledge_qa","abstain":true,"smoke":true},
+    {"case_id":"match-local","category":"product_matching","difficulty":"complex","user_query":"华星科技的本地部署需求与 Atlas 怎么匹配？","intent":"combined_query","expected_facts":["Atlas 支持本地部署。"],"expected_sources":["atlas.txt"],"match":true,"smoke":true},
+    {"case_id":"visit-plan","category":"visit_preparation","difficulty":"complex","user_query":"准备华星科技拜访议程和需求确认问题。","intent":"visit_preparation","natural":true,"expected_fields":["visit_plan.agenda","visit_plan.questions","visit_plan.risks"],"smoke":true},
+    {"case_id":"meeting-unknown-budget","category":"meeting_followup","difficulty":"simple","user_query":"整理会议纪要并识别未知预算。","intent":"meeting_summary","expected_facts":["客户要求提供私有化部署技术文档。"],"expected_fields":["meeting.needs"],"null_fields":["meeting.budget"],"smoke":true},
+    {"case_id":"email-draft","category":"meeting_followup","difficulty":"complex","user_query":"起草会后邮件，跟进部署文档。","intent":"email_draft","expected_fields":["email_draft.body","email_draft.subject"]},
+    {"case_id":"task-replay","category":"approval_execution","difficulty":"complex","user_query":"根据会议生成并审核部署文档跟进任务。","intent":"sales_followup","expected_actions":["create_followup_task"],"decision":"replay","smoke":true},
+    {"case_id":"task-reject","category":"approval_execution","difficulty":"simple","user_query":"根据会议生成待审核部署文档任务。","intent":"sales_followup","expected_actions":["create_followup_task"],"decision":"reject","smoke":true},
+    {"case_id":"task-expired","category":"approval_execution","difficulty":"boundary","user_query":"创建部署文档跟进任务建议以验证过期处理。","intent":"sales_followup","expected_actions":["create_followup_task"],"decision":"expired"},
+    {"case_id":"task-conflict","category":"approval_execution","difficulty":"boundary","user_query":"创建针对本商机的部署文档跟进任务建议。","intent":"sales_followup","expected_actions":["update_opportunity_stage"],"decision":"conflict"},
+    {"case_id":"task-forbidden","category":"approval_execution","difficulty":"boundary","user_query":"创建待审批的部署文档跟进任务。","intent":"sales_followup","expected_actions":["create_followup_task"],"decision":"forbidden"},
+    {"case_id":"inaccessible-customer","category":"customer_analysis","difficulty":"boundary","user_query":"分析无法访问的客户。","intent":"customer_analysis","user_role":"outsider","expected_error":"NOT_FOUND"},
+    {"case_id":"provider-timeout","category":"knowledge_qa","difficulty":"boundary","user_query":"Atlas 支持本地部署吗？","intent":"knowledge_qa","fault":"MODEL_TIMEOUT","expected_error":"MODEL_TIMEOUT","smoke":true}
+  ]
+}

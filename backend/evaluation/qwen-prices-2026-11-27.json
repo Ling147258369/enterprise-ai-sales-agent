@@ -1,0 +1,20 @@
+{
+  "chat": {
+    "provider": "compatible",
+    "model": "qwen3.7-flash",
+    "currency": "CNY",
+    "effective_date": "2026-11-27",
+    "max_input_tokens": 32000,
+    "input_per_million": 0.2,
+    "output_per_million": 0.8,
+    "source": "https://platform.qianwenai.com/docs/models/qwen3-7-flash"
+  },
+  "embedding": {
+    "provider": "compatible",
+    "model": "qwen3.7-text-embedding-flash",
+    "currency": "CNY",
+    "effective_date": "2026-11-27",
+    "input_per_million": 0.125,
+    "source": "https://platform.qianwenai.com/docs/models/qwen3-7-text-embedding-flash"
+  }
+}

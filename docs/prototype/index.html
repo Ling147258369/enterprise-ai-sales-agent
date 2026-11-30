@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sales Copilot AI · 静态产品原型</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="demo-bar">PHASE 1 / 静态交互原型 · 全部企业、客户、资料及结果均为模拟数据 · 无真实业务操作</div>
+<section id="login" hidden></section>
+<div id="shell">
+ <aside class="sidebar"><a class="brand" href="#workbench"><span class="brand-icon">S</span><span>Sales Copilot<small>AI SALES WORKSPACE</small></span></a><div class="org">澄远企业服务 <span>演示企业</span></div><div class="nav-label">工作空间</div><nav id="nav"></nav><div class="sidebar-bottom"><div class="safe-dot">人工审核，掌握每次执行</div><p>AI 提供建议，你做最终决定。</p><button id="role-button" class="user-button"></button></div></aside>
+ <main><header class="topbar"><div><span class="breadcrumb">工作空间 / </span><span id="breadcrumb"></span></div><div class="top-actions"><span class="pill">● 演示模式</span><span>2026 年 11 月 19 日</span><a href="#login">切换角色</a></div></header><div id="page"></div></main>
+</div>
+<dialog id="detail-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="关闭详情">×</button></div><div id="dialog-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>

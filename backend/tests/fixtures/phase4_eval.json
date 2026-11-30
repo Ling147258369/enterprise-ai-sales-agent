@@ -1,0 +1,15 @@
+{
+  "fixture": "虚构企业 · 澄远企业服务 / 华星科技 / Atlas",
+  "product_document": "Atlas 支持本地部署。",
+  "crm_need": "客户确认需要本地部署。",
+  "visit_query": "准备拜访并介绍 Atlas 私有化部署",
+  "meeting_note": "会议主题：Atlas 部署交流。\n客户确认需要本地部署。\n客户预算尚未确定。\n客户要求在 2026-12-02T17:00:00+08:00 前提供私有化部署技术文档。\n客户提出安排下一次技术交流会议。",
+  "expected": {
+    "product_evidence": "本地部署",
+    "need": "本地部署",
+    "action": "技术文档",
+    "budget": null,
+    "deadline": "2026-12-02T17:00:00+08:00",
+    "assignee": null
+  }
+}
