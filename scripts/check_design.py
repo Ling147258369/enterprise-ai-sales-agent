@@ -10,8 +10,7 @@ files = [*sorted(ROOT.glob("README*.md")), *sorted((ROOT / "docs").rglob("*.md")
 required = ["00-product-baseline.md", "01-PRD.md", "02-business-workflows.md",
             "03-architecture.md", "04-agent-design.md", "05-data-model.md",
             "06-api-tools.md", "07-ui-spec.md", "08-acceptance-roadmap.md",
-            "09-consistency-report.md", "10-phase1-report.md"]
-required += ["11-database-security.md", "12-database-adjustment-report.md"]
+            "11-database-security.md"]
 for name in required:
     if not (ROOT / "docs" / name).is_file():
         errors.append(f"缺文件：{name}")
@@ -48,7 +47,7 @@ for table in ["users", "customers", "contacts", "opportunities", "activities", "
     if f"## {table}\n" not in model:
         errors.append(f"缺核心表：{table}")
 
-# 当前有效的设计不能重新引入旧技术依赖；调整报告允许说明历史差异。
+# 检查当前设计是否重新引入旧技术依赖。
 for path in [ROOT / "README.md", *sorted((ROOT / "docs").glob("0[0-8]-*.md"))]:
     content = path.read_text(encoding="utf-8")
     if re.search(r"PostgreSQL|Postgres\b|pgvector|TIMESTAMPTZ|JSONB|pg_trgm|vector\(d\)", content, re.I):

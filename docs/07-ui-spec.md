@@ -60,4 +60,4 @@ button/input有可见标签，键盘可操作；活动导航aria-current；表�
 
 ## 6. 与正式系统边界
 
-当前无React、FastAPI、数据库、LLM、真实登录/文件处理。所有结果为预编写模拟内容，进度是界面演示。后续Ant Design实现可沿用信息架构与状态规则，不应把原型JS迁移为业务服务。原型交互检查记录见 [一致性检查](09-consistency-report.md)。
+静态原型使用预编写的模拟数据和进度演示。正式系统的界面和功能范围见 [项目说明](../README.md)，原型资源及文档链接可通过 `python scripts/check_design.py` 检查。
